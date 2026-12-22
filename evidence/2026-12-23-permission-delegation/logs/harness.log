@@ -1,0 +1,1050 @@
+{
+  "cases": [
+    {
+      "case": "bounds_and_type_constants",
+      "expected": [
+        10,
+        64,
+        131,
+        65535,
+        12,
+        76,
+        66,
+        10
+      ],
+      "got": [
+        10,
+        64,
+        131,
+        65535,
+        12,
+        76,
+        66,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "case": "granular_permission_table",
+      "expected": [
+        [
+          "TrustlineAuthorize",
+          65537,
+          20
+        ],
+        [
+          "PaymentMint",
+          65545,
+          0
+        ],
+        [
+          "MPTokenIssuanceUnlock",
+          65548,
+          56
+        ],
+        true
+      ],
+      "got": [
+        [
+          "TrustlineAuthorize",
+          65537,
+          20
+        ],
+        [
+          "PaymentMint",
+          65545,
+          0
+        ],
+        [
+          "MPTokenIssuanceUnlock",
+          65548,
+          56
+        ],
+        true
+      ],
+      "pass": true
+    },
+    {
+      "case": "not_delegatable_table",
+      "expected": [
+        [
+          3,
+          "AccountSet"
+        ],
+        [
+          5,
+          "SetRegularKey"
+        ],
+        [
+          12,
+          "SignerListSet"
+        ],
+        [
+          21,
+          "AccountDelete"
+        ],
+        [
+          64,
+          "DelegateSet"
+        ],
+        [
+          71,
+          "Batch"
+        ],
+        [
+          100,
+          "EnableAmendment"
+        ],
+        [
+          101,
+          "SetFee"
+        ],
+        [
+          102,
+          "UNLModify"
+        ],
+        [
+          1501,
+          "ValidatorVote"
+        ]
+      ],
+      "got": [
+        [
+          3,
+          "AccountSet"
+        ],
+        [
+          5,
+          "SetRegularKey"
+        ],
+        [
+          12,
+          "SignerListSet"
+        ],
+        [
+          21,
+          "AccountDelete"
+        ],
+        [
+          64,
+          "DelegateSet"
+        ],
+        [
+          71,
+          "Batch"
+        ],
+        [
+          100,
+          "EnableAmendment"
+        ],
+        [
+          101,
+          "SetFee"
+        ],
+        [
+          102,
+          "UNLModify"
+        ],
+        [
+          1501,
+          "ValidatorVote"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "permission_id_mapping",
+      "expected": [
+        1,
+        21,
+        4,
+        65,
+        72,
+        1502,
+        0,
+        20,
+        "Payment",
+        "TrustlineAuthorize",
+        null,
+        null
+      ],
+      "got": [
+        1,
+        21,
+        4,
+        65,
+        72,
+        1502,
+        0,
+        20,
+        "Payment",
+        "TrustlineAuthorize",
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "case": "amendment_gate_and_preflight_order",
+      "expected": [
+        "temDISABLED",
+        "temINVALID_FLAG",
+        "tesSUCCESS",
+        "temDISABLED",
+        "temBAD_SIGNER",
+        "temINVALID_FLAG",
+        "tesSUCCESS",
+        "temMALFORMED"
+      ],
+      "got": [
+        "temDISABLED",
+        "temINVALID_FLAG",
+        "tesSUCCESS",
+        "temDISABLED",
+        "temBAD_SIGNER",
+        "temINVALID_FLAG",
+        "tesSUCCESS",
+        "temMALFORMED"
+      ],
+      "pass": true
+    },
+    {
+      "case": "delegateset_preflight_bounds_self_dup_order",
+      "expected": [
+        "temARRAY_TOO_LARGE:too-many",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "temMALFORMED:self",
+        "temARRAY_TOO_LARGE:too-many",
+        "temMALFORMED:duplicate",
+        "temMALFORMED:not-delegatable",
+        "temMALFORMED:duplicate",
+        "temMALFORMED:not-delegatable"
+      ],
+      "got": [
+        "temARRAY_TOO_LARGE:too-many",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "temMALFORMED:self",
+        "temARRAY_TOO_LARGE:too-many",
+        "temMALFORMED:duplicate",
+        "temMALFORMED:not-delegatable",
+        "temMALFORMED:duplicate",
+        "temMALFORMED:not-delegatable"
+      ],
+      "pass": true
+    },
+    {
+      "case": "is_delegatable_pre_fix",
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "got": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "is_delegatable_post_fix",
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "got": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "unknown_permission_timing_by_fix",
+      "expected": [
+        "temMALFORMED:not-delegatable",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "temMALFORMED:not-delegatable",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "delegateset_preclaim_order",
+      "expected": [
+        "terNO_ACCOUNT",
+        "tecNO_TARGET",
+        "tecNO_TARGET",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "terNO_ACCOUNT",
+        "tecNO_TARGET",
+        "tecNO_TARGET",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "apply_create_reserve_and_dir",
+      "expected": [
+        [
+          "tesSUCCESS",
+          1,
+          [
+            1,
+            21
+          ]
+        ],
+        [
+          "tesSUCCESS",
+          1,
+          [
+            1
+          ]
+        ],
+        [
+          "tecINSUFFICIENT_RESERVE",
+          0,
+          null
+        ],
+        [
+          "tecDIR_FULL",
+          0,
+          null
+        ],
+        [
+          "tefINTERNAL",
+          0,
+          null
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          1,
+          [
+            1,
+            21
+          ]
+        ],
+        [
+          "tesSUCCESS",
+          1,
+          [
+            1
+          ]
+        ],
+        [
+          "tecINSUFFICIENT_RESERVE",
+          0,
+          null
+        ],
+        [
+          "tecDIR_FULL",
+          0,
+          null
+        ],
+        [
+          "tefINTERNAL",
+          0,
+          null
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "apply_update_replace_no_reserve_check",
+      "expected": [
+        [
+          "tesSUCCESS",
+          0,
+          [
+            8
+          ]
+        ],
+        [
+          "tesSUCCESS",
+          0,
+          [
+            1,
+            2,
+            8,
+            9
+          ]
+        ],
+        [
+          "tesSUCCESS",
+          0,
+          [
+            65540
+          ]
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          0,
+          [
+            8
+          ]
+        ],
+        [
+          "tesSUCCESS",
+          0,
+          [
+            1,
+            2,
+            8,
+            9
+          ]
+        ],
+        [
+          "tesSUCCESS",
+          0,
+          [
+            65540
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "apply_delete_empty_and_noop_quirk",
+      "expected": [
+        [
+          "tesSUCCESS",
+          -1,
+          null
+        ],
+        [
+          "tefBAD_LEDGER",
+          0,
+          [
+            1
+          ]
+        ],
+        [
+          "tesSUCCESS",
+          0,
+          null
+        ],
+        [
+          "tecINSUFFICIENT_RESERVE",
+          0,
+          null
+        ],
+        "tecINTERNAL",
+        "tecINTERNAL"
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          -1,
+          null
+        ],
+        [
+          "tefBAD_LEDGER",
+          0,
+          [
+            1
+          ]
+        ],
+        [
+          "tesSUCCESS",
+          0,
+          null
+        ],
+        [
+          "tecINSUFFICIENT_RESERVE",
+          0,
+          null
+        ],
+        "tecINTERNAL",
+        "tecINTERNAL"
+      ],
+      "pass": true
+    },
+    {
+      "case": "lifecycle_authorize_update_deauthorize_reauthorize",
+      "expected": [
+        [
+          "tesSUCCESS",
+          1,
+          [
+            1,
+            21
+          ],
+          "tesSUCCESS"
+        ],
+        [
+          "tesSUCCESS",
+          1,
+          [
+            8
+          ],
+          "tecNO_DELEGATE_PERMISSION"
+        ],
+        [
+          "tesSUCCESS",
+          0,
+          null,
+          "tecNO_DELEGATE_PERMISSION"
+        ],
+        [
+          "tesSUCCESS",
+          1,
+          [
+            1
+          ],
+          "tesSUCCESS"
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          1,
+          [
+            1,
+            21
+          ],
+          "tesSUCCESS"
+        ],
+        [
+          "tesSUCCESS",
+          1,
+          [
+            8
+          ],
+          "tecNO_DELEGATE_PERMISSION"
+        ],
+        [
+          "tesSUCCESS",
+          0,
+          null,
+          "tecNO_DELEGATE_PERMISSION"
+        ],
+        [
+          "tesSUCCESS",
+          1,
+          [
+            1
+          ],
+          "tesSUCCESS"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "keylet_identity_is_ordered_pair",
+      "expected": [
+        true,
+        false,
+        false,
+        "tecNO_DELEGATE_PERMISSION"
+      ],
+      "got": [
+        true,
+        false,
+        false,
+        "tecNO_DELEGATE_PERMISSION"
+      ],
+      "pass": true
+    },
+    {
+      "case": "check_permission_generic",
+      "expected": [
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "load_granular_filter_by_tx_type",
+      "expected": [
+        [
+          "TrustlineAuthorize",
+          "TrustlineFreeze"
+        ],
+        [
+          "AccountDomainSet"
+        ],
+        [
+          "PaymentBurn",
+          "PaymentMint"
+        ],
+        []
+      ],
+      "got": [
+        [
+          "TrustlineAuthorize",
+          "TrustlineFreeze"
+        ],
+        [
+          "AccountDomainSet"
+        ],
+        [
+          "PaymentBurn",
+          "PaymentMint"
+        ],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "case": "accountset_granular_permissions",
+      "expected": [
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION"
+      ],
+      "got": [
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION"
+      ],
+      "pass": true
+    },
+    {
+      "case": "trustset_granular_permissions",
+      "expected": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION"
+      ],
+      "got": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION"
+      ],
+      "pass": true
+    },
+    {
+      "case": "payment_granular_pre_fix",
+      "expected": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tefEXCEPTION",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION",
+        "tefEXCEPTION",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "payment_granular_post_fix",
+      "expected": [
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION"
+      ],
+      "got": [
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION"
+      ],
+      "pass": true
+    },
+    {
+      "case": "mpt_issuance_set_granular_permissions",
+      "expected": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION"
+      ],
+      "got": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tecNO_DELEGATE_PERMISSION",
+        "tecNO_DELEGATE_PERMISSION"
+      ],
+      "pass": true
+    },
+    {
+      "case": "signing_identity_single_and_multisig",
+      "expected": [
+        "single:A",
+        "single:D",
+        "multisig:D",
+        "multisig:A",
+        "skip:batch-inner",
+        "skip:simulate"
+      ],
+      "got": [
+        "single:A",
+        "single:D",
+        "multisig:D",
+        "multisig:A",
+        "skip:batch-inner",
+        "skip:simulate"
+      ],
+      "pass": true
+    },
+    {
+      "case": "check_fee_delegate_payer",
+      "expected": [
+        "telINSUF_FEE_P",
+        "tesSUCCESS",
+        "terNO_ACCOUNT",
+        "tecINSUFF_FEE",
+        "terINSUF_FEE_B",
+        "tesSUCCESS",
+        "temBAD_FEE",
+        "temBAD_FEE"
+      ],
+      "got": [
+        "telINSUF_FEE_P",
+        "tesSUCCESS",
+        "terNO_ACCOUNT",
+        "tecINSUFF_FEE",
+        "terINSUF_FEE_B",
+        "tesSUCCESS",
+        "temBAD_FEE",
+        "temBAD_FEE"
+      ],
+      "pass": true
+    },
+    {
+      "case": "fee_from_delegate_sequence_from_account",
+      "expected": [
+        [
+          "tesSUCCESS",
+          {
+            "A": 100,
+            "D": 95
+          },
+          {
+            "A": 8,
+            "D": 3
+          }
+        ],
+        [
+          "tesSUCCESS",
+          {
+            "A": 95,
+            "D": 100
+          },
+          {
+            "A": 8,
+            "D": 3
+          }
+        ],
+        [
+          "tefINTERNAL",
+          {
+            "A": 100
+          },
+          {
+            "A": 7
+          }
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          {
+            "A": 100,
+            "D": 95
+          },
+          {
+            "A": 8,
+            "D": 3
+          }
+        ],
+        [
+          "tesSUCCESS",
+          {
+            "A": 95,
+            "D": 100
+          },
+          {
+            "A": 8,
+            "D": 3
+          }
+        ],
+        [
+          "tefINTERNAL",
+          {
+            "A": 100
+          },
+          {
+            "A": 7
+          }
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "delegated_preclaim_branch_order",
+      "expected": [
+        "checkSeqProxy:terNO_ACCOUNT",
+        "checkSign:tefBAD_AUTH",
+        "checkFee:terINSUF_FEE_B",
+        "checkPermission:tecNO_DELEGATE_PERMISSION",
+        "preclaim:tecNO_TARGET",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "checkSeqProxy:terNO_ACCOUNT",
+        "checkSign:tefBAD_AUTH",
+        "checkFee:terINSUF_FEE_B",
+        "checkPermission:tecNO_DELEGATE_PERMISSION",
+        "preclaim:tecNO_TARGET",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "batch_required_signers_ignore_delegate",
+      "expected": [
+        [
+          "A"
+        ],
+        [],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "got": [
+        [
+          "A"
+        ],
+        [],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "batch_inner_delegate_permission_still_checked",
+      "expected": [
+        "temINVALID:inner-batch",
+        "temINVALID_INNER_BATCH:temDISABLED",
+        "temINVALID_INNER_BATCH:temBAD_SIGNER",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "temINVALID:inner-batch",
+        "temINVALID_INNER_BATCH:temDISABLED",
+        "temINVALID_INNER_BATCH:temBAD_SIGNER",
+        "tecNO_DELEGATE_PERMISSION",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "delete_account_cleanup_delegate_entry",
+      "expected": [
+        [
+          "tesSUCCESS",
+          -1,
+          null
+        ],
+        [
+          "tefBAD_LEDGER",
+          0,
+          [
+            1
+          ]
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          -1,
+          null
+        ],
+        [
+          "tefBAD_LEDGER",
+          0,
+          [
+            1
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "exact_result_codes",
+      "expected": [
+        -394,
+        -299,
+        -295,
+        -277,
+        -276,
+        -275,
+        -273,
+        -272,
+        -252,
+        -250,
+        -195,
+        -193,
+        -192,
+        -97,
+        -96,
+        0,
+        121,
+        136,
+        138,
+        139,
+        141,
+        144,
+        198
+      ],
+      "got": [
+        -394,
+        -299,
+        -295,
+        -277,
+        -276,
+        -275,
+        -273,
+        -272,
+        -252,
+        -250,
+        -195,
+        -193,
+        -192,
+        -97,
+        -96,
+        0,
+        121,
+        136,
+        138,
+        139,
+        141,
+        144,
+        198
+      ],
+      "pass": true
+    },
+    {
+      "case": "constants_canonical_sha256_full",
+      "expected": "a4a92a0bb9d0e9879063b1010a399a2ce5d186832af0151b62d94598a5de24b9",
+      "got": "a4a92a0bb9d0e9879063b1010a399a2ce5d186832af0151b62d94598a5de24b9",
+      "pass": true
+    }
+  ],
+  "constants_canonical_sha256": "a4a92a0bb9d0e9879063b1010a399a2ce5d186832af0151b62d94598a5de24b9",
+  "overall_pass": true,
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55"
+}
+HARNESS PASS: 31/31 cases passed
